@@ -1,0 +1,87 @@
+name: backend-math
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_profile:
+        description: Math generation profile
+        type: choice
+        options: [smoke, dev, tuning, final]
+        default: smoke
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.13'
+          cache: pip
+          cache-dependency-path: math-sdk/math-sdk/requirements.txt
+      - name: Install Math SDK
+        working-directory: math-sdk/math-sdk
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+      - name: Run Math SDK and Hardline tests
+        working-directory: math-sdk/math-sdk
+        run: python -m pytest -q tests
+      - name: Validate Python release tooling
+        run: |
+          python -m py_compile scripts/generate_release_manifest.py
+          python -m py_compile scripts/validate_publish_package.py
+          python -m py_compile scripts/validate_rgs_contract.py
+          python scripts/validate_rgs_contract.py contracts/stake-rgs-v1.json
+
+  release-package:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.13'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.96.0'
+      - name: Install Math SDK
+        working-directory: math-sdk/math-sdk
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+      - name: Generate and optimize frozen package
+        working-directory: math-sdk/math-sdk/games/hardline_scatter
+        run: python run.py --profile '${{ inputs.release_profile }}'
+      - name: Validate package and event contract
+        run: |
+          python scripts/validate_publish_package.py \
+            math-sdk/math-sdk/games/hardline_scatter/library/publish_files \
+            --handler web-sdk/web-sdk/apps/hardline-scatter/src/game/bookEventHandlerMap.ts \
+            --monte-carlo-spins 10000000 \
+            --output docs/backend-math/release-validation.json
+      - name: Create immutable manifest
+        run: |
+          python scripts/generate_release_manifest.py \
+            --simulation-seed 'simulation-id-v1' \
+            --output docs/backend-math/release-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hardline-math-${{ github.sha }}-${{ inputs.release_profile }}
+          if-no-files-found: error
+          path: |
+            math-sdk/math-sdk/games/hardline_scatter/library/publish_files/
+            math-sdk/math-sdk/games/hardline_scatter/library/configs/
+            math-sdk/math-sdk/games/hardline_scatter/library/stats_summary.json
+            docs/backend-math/release-validation.json
+            docs/backend-math/release-manifest.json

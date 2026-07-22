@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "owner": "Stake Engine RGS",
+  "amounts": {
+    "representation": "integer-minor-units",
+    "rounding": "server-authoritative",
+    "currencyImmutableDuringActiveRound": true
+  },
+  "operations": {
+    "authenticate": {
+      "method": "POST",
+      "path": "/wallet/authenticate",
+      "mutation": false,
+      "retry": "bounded-network-and-5xx",
+      "requiredResponse": ["balance", "config"]
+    },
+    "play": {
+      "method": "POST",
+      "path": "/wallet/play",
+      "mutation": true,
+      "retry": "reconcile-before-retry",
+      "requiredRequest": ["sessionID", "currency", "amount", "mode"],
+      "requiredResponse": ["balance", "round"]
+    },
+    "checkpoint": {
+      "method": "POST",
+      "path": "/bet/event",
+      "mutation": true,
+      "retry": "ordered-idempotent",
+      "requiredRequest": ["sessionID", "event"]
+    },
+    "endRound": {
+      "method": "POST",
+      "path": "/wallet/end-round",
+      "mutation": true,
+      "retry": "status-then-idempotent-retry",
+      "requiredRequest": ["sessionID"],
+      "requiredResponse": ["balance"]
+    },
+    "replay": {
+      "method": "GET",
+      "path": "/bet/replay/{game}/{version}/{mode}/{event}",
+      "mutation": false,
+      "retry": "bounded-network-and-5xx"
+    }
+  },
+  "stateOrder": [
+    "unauthenticated",
+    "idle",
+    "submitting",
+    "playing",
+    "checkpointing",
+    "ending",
+    "reconciling",
+    "terminalError"
+  ],
+  "invariants": {
+    "singleInFlightPlay": true,
+    "newPlayBlockedDuringActiveRound": true,
+    "checkpointMonotonic": true,
+    "checkpointAwaited": true,
+    "balanceOnlyFromRgs": true,
+    "blindPlayRetryForbidden": true,
+    "serverSeedInPackageForbidden": true
+  },
+  "stakeConfirmationRequired": [
+    "play-idempotency-key",
+    "end-round-duplicate-semantics",
+    "checkpoint-last-completed-vs-next-event",
+    "maximum-safe-amount-and-crypto-precision",
+    "typed-error-code-http-mapping"
+  ]
+}

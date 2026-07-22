@@ -1,0 +1,29 @@
+{
+  "generation_profile": "smoke",
+  "generated_books_per_mode": 10000,
+  "base": {
+    "exact_weighted_rtp": 0.97,
+    "standard_deviation": 9.49,
+    "variance": 90.051,
+    "non_zero_hit_rate": 3.44,
+    "zero_win_probability": 0.709,
+    "maximum_win_units": 500000,
+    "maximum_win_hit_rate": 500000.001
+  },
+  "bonus": {
+    "cost": 200,
+    "exact_weighted_rtp": 0.97,
+    "standard_deviation": 205.846,
+    "variance": 42372.696,
+    "non_zero_hit_rate": 1.0,
+    "zero_win_probability": 0.0,
+    "minimum_win_units": 140,
+    "maximum_win_units": 500000,
+    "maximum_win_hit_rate": 2500.0
+  },
+  "limitations": [
+    "Book generation used the 10k-per-mode smoke profile.",
+    "The independent validation samples each optimized LUT 10M times per mode.",
+    "A final release still requires the CI final profile and external review."
+  ]
+}
