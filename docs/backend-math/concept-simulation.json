@@ -1,0 +1,90 @@
+{
+  "purpose": "directional concept comparison; not certification evidence",
+  "target_rtp": 0.97,
+  "results": [
+    {
+      "concept": {
+        "key": "A",
+        "name": "Refined persistent multiplier",
+        "base_hit_probability": 0.291,
+        "base_mean": 0.15,
+        "base_sigma": 1.15,
+        "bonus_probability": 0.005,
+        "bonus_mean": 3.4,
+        "bonus_sigma": 1.45,
+        "collector_probability": 0.0,
+        "collector_boost": 1.0,
+        "threshold_probability": 0.0,
+        "threshold_boost": 1.0
+      },
+      "spins": 100000,
+      "seed": 20260718,
+      "normalization_scale": 0.86832694,
+      "rtp": 0.97,
+      "standard_deviation": 14.563686,
+      "zero_win_probability": 0.70493,
+      "non_zero_hit_rate": 3.389,
+      "bonus_frequency": 184.5018,
+      "p95": 3.2662,
+      "p99": 11.0251,
+      "p999": 93.2923,
+      "max_observed": 3477.8608
+    },
+    {
+      "concept": {
+        "key": "B",
+        "name": "Bounded multiplier collector",
+        "base_hit_probability": 0.305,
+        "base_mean": 0.12,
+        "base_sigma": 0.95,
+        "bonus_probability": 0.004761904761904762,
+        "bonus_mean": 3.2,
+        "bonus_sigma": 1.15,
+        "collector_probability": 0.36,
+        "collector_boost": 1.8,
+        "threshold_probability": 0.0,
+        "threshold_boost": 1.0
+      },
+      "spins": 100000,
+      "seed": 20260718,
+      "normalization_scale": 1.18977121,
+      "rtp": 0.97,
+      "standard_deviation": 9.400194,
+      "zero_win_probability": 0.69268,
+      "non_zero_hit_rate": 3.2539,
+      "bonus_frequency": 207.4689,
+      "p95": 3.6356,
+      "p99": 9.6693,
+      "p999": 88.6263,
+      "max_observed": 1337.5118
+    },
+    {
+      "concept": {
+        "key": "C",
+        "name": "Hardline threshold",
+        "base_hit_probability": 0.3,
+        "base_mean": 0.13,
+        "base_sigma": 1.0,
+        "bonus_probability": 0.005,
+        "bonus_mean": 3.3,
+        "bonus_sigma": 1.25,
+        "collector_probability": 0.0,
+        "collector_boost": 1.0,
+        "threshold_probability": 0.22,
+        "threshold_boost": 2.25
+      },
+      "spins": 100000,
+      "seed": 20260718,
+      "normalization_scale": 1.00702668,
+      "rtp": 0.97,
+      "standard_deviation": 18.343395,
+      "zero_win_probability": 0.6967,
+      "non_zero_hit_rate": 3.2971,
+      "bonus_frequency": 197.6285,
+      "p95": 3.2311,
+      "p99": 9.1972,
+      "p999": 84.3384,
+      "max_observed": 4691.583
+    }
+  ]
+}

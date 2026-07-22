@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-18T11:47:40.080107+00:00",
+  "game_id": "hardline_scatter",
+  "simulation_seed": "simulation-id-v1",
+  "repository": {
+    "commit": "50df6601ed2f6d0e92dab0f82c92bacd9b36064f",
+    "dirty": true,
+    "status": [
+      "M README.md",
+      " M math-sdk/math-sdk",
+      " M web-sdk/web-sdk",
+      "?? .github/",
+      "?? .gitmodules",
+      "?? .tool-versions",
+      "?? contracts/",
+      "?? docs/",
+      "?? scripts/"
+    ]
+  },
+  "submodules": {
+    "math-sdk": {
+      "commit": "403c9faf28286db56216f10896b762202c0f5a12",
+      "dirty": true,
+      "status": [
+        "M Makefile",
+        " M optimization_program/src/setup.toml",
+        " M requirements.txt",
+        " M src/calculations/board.py",
+        " M src/calculations/statistics.py",
+        " M src/calculations/symbol.py",
+        " M src/config/betmode.py",
+        " M src/config/config.py",
+        " M src/wins/win_manager.py",
+        "?? games/hardline_scatter/",
+        "?? tests/hardline_scatter/"
+      ]
+    },
+    "web-sdk": {
+      "commit": "1843d60cedb94b390e641b563f32ad64353bec5e",
+      "dirty": true,
+      "status": [
+        "M packages/components-shared/src/components/Authenticate.svelte",
+        " M packages/rgs-requests/src/rgs-requests.ts",
+        " M pnpm-lock.yaml",
+        "?? apps/hardline-scatter/"
+      ]
+    }
+  },
+  "toolchain": {
+    "python": "3.12.13",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)"
+  },
+  "source_inputs": {
+    "math-sdk/math-sdk/games/hardline_scatter/game_config.py": "2ef77163ff2c586ab80cf96c745d9bed5e8a99ca30db8169567351bf16d6a227",
+    "math-sdk/math-sdk/games/hardline_scatter/game_optimization.py": "b40542e574554925444467670a6dc4dce8404e81ffdedfce06aebe4a23abef17",
+    "math-sdk/math-sdk/games/hardline_scatter/run.py": "d8ac105131909fe84412ef3e24f8dbbc4c512a3ce47bbae0b5d994e169a1b18c",
+    "math-sdk/math-sdk/requirements.txt": "4f0d157ab7c2912e933285f93a941ae3a6569daca85bd25da97692cc82947495",
+    "math-sdk/math-sdk/optimization_program/Cargo.lock": "198a5e711a15a764a0dea680ab4154bdd5266364671e4d339e4ab49d010cf4b8",
+    "docs/backend-math/math-design-specification.md": "79f72137d189e8451125691fb16bb79294a29a6c1635147d1df340064e785509",
+    "contracts/stake-rgs-v1.json": "34e543c62e156abd0b639440e3f17b8a5f45c5a9743c7bc0bd22d87987a04f9b"
+  },
+  "artifacts": [
+    {
+      "path": "math-sdk/math-sdk/games/hardline_scatter/library/publish_files/books_base.jsonl.zst",
+      "size_bytes": 5268135,
+      "sha256": "d3e54994d79c5dd70d4c7de632036c0d47e9757c71ec7646f805dea24a2a2305"
+    },
+    {
+      "path": "math-sdk/math-sdk/games/hardline_scatter/library/publish_files/books_bonus.jsonl.zst",
+      "size_bytes": 39188763,
+      "sha256": "1036c9e953afbda3f888a1d227d541214dd3e6b5a49bb101aa94559047a0ae81"
+    },
+    {
+      "path": "math-sdk/math-sdk/games/hardline_scatter/library/publish_files/index.json",
+      "size_bytes": 364,
+      "sha256": "61596c9445d29a5fda6b506f12d4b6b291f0d188c5df87cb8a2a1e4f00884e84"
+    },
+    {
+      "path": "math-sdk/math-sdk/games/hardline_scatter/library/publish_files/lookUpTable_base_0.csv",
+      "size_bytes": 202754,
+      "sha256": "6634dda3fa4674990e9e30f9174f92f209d8a687d6ae468e7c9f6d932daa0f58"
+    },
+    {
+      "path": "math-sdk/math-sdk/games/hardline_scatter/library/publish_files/lookUpTable_bonus_0.csv",
+      "size_bytes": 228945,
+      "sha256": "7ab9051e710c3b64298b6ae545700d02b9f57267a8693246ae8929e6cca721b0"
+    }
+  ]
+}

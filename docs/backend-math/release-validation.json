@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "index_sha256": "61596c9445d29a5fda6b506f12d4b6b291f0d188c5df87cb8a2a1e4f00884e84",
+  "target_rtp": 0.97,
+  "tolerance": 0.0001,
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1.0,
+      "book_count": 10000,
+      "lut_rows": 10000,
+      "exact_weighted_rtp": 0.9699999999,
+      "max_payout_units": 500000,
+      "exact_non_zero_hit_rate": 3.43977978,
+      "exact_max_win_frequency": 500000.0008,
+      "exact_feature_frequency": 199.92,
+      "expected_free_spins_per_wager": 0.067396,
+      "max_free_spins_in_book": 33,
+      "max_event_count": 413,
+      "event_types": [
+        "finalWin",
+        "freeSpinEnd",
+        "freeSpinRetrigger",
+        "freeSpinTrigger",
+        "hardlineMeter",
+        "reveal",
+        "setTotalWin",
+        "setWin",
+        "tumbleBoard",
+        "updateFreeSpin",
+        "updateGlobalMult",
+        "updateTumbleWin",
+        "winInfo",
+        "wincap"
+      ],
+      "files": {
+        "books_base.jsonl.zst": "d3e54994d79c5dd70d4c7de632036c0d47e9757c71ec7646f805dea24a2a2305",
+        "lookUpTable_base_0.csv": "6634dda3fa4674990e9e30f9174f92f209d8a687d6ae468e7c9f6d932daa0f58"
+      },
+      "independent_lut_monte_carlo": {
+        "spins": 10000000,
+        "seed": 20260718,
+        "rtp": 0.97190784,
+        "rtp_95_ci": [
+          0.9657851925,
+          0.9780304875
+        ],
+        "non_zero_hit_rate": 3.439552,
+        "max_observed_units": 500000
+      }
+    },
+    {
+      "name": "bonus",
+      "cost": 200.0,
+      "book_count": 10000,
+      "lut_rows": 10000,
+      "exact_weighted_rtp": 0.97,
+      "max_payout_units": 500000,
+      "exact_non_zero_hit_rate": 1.0,
+      "exact_max_win_frequency": 2500.0,
+      "exact_feature_frequency": 1.0,
+      "expected_free_spins_per_wager": 15.152106,
+      "max_free_spins_in_book": 35,
+      "max_event_count": 504,
+      "event_types": [
+        "finalWin",
+        "freeSpinEnd",
+        "freeSpinRetrigger",
+        "freeSpinTrigger",
+        "hardlineMeter",
+        "reveal",
+        "setTotalWin",
+        "setWin",
+        "tumbleBoard",
+        "updateFreeSpin",
+        "updateGlobalMult",
+        "updateTumbleWin",
+        "winInfo",
+        "wincap"
+      ],
+      "files": {
+        "books_bonus.jsonl.zst": "1036c9e953afbda3f888a1d227d541214dd3e6b5a49bb101aa94559047a0ae81",
+        "lookUpTable_bonus_0.csv": "7ab9051e710c3b64298b6ae545700d02b9f57267a8693246ae8929e6cca721b0"
+      },
+      "independent_lut_monte_carlo": {
+        "spins": 10000000,
+        "seed": 20260719,
+        "rtp": 0.9704898783,
+        "rtp_95_ci": [
+          0.9698511471,
+          0.9711286095
+        ],
+        "non_zero_hit_rate": 1.0,
+        "max_observed_units": 500000
+      }
+    }
+  ],
+  "status": "pass"
+}

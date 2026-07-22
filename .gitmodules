@@ -1,0 +1,7 @@
+[submodule "math-sdk/math-sdk"]
+	path = math-sdk/math-sdk
+	url = https://github.com/StakeEngine/math-sdk.git
+
+[submodule "web-sdk/web-sdk"]
+	path = web-sdk/web-sdk
+	url = https://github.com/StakeEngine/web-sdk.git
