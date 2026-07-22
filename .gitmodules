@@ -1,7 +1,9 @@
-[submodule "math-sdk/math-sdk"]
-	path = math-sdk/math-sdk
-	url = https://github.com/StakeEngine/math-sdk.git
+[submodule "packages/math-sdk"]
+	path = packages/math-sdk
+	url = https://github.com/antitoxical/math-sdk.git
+	branch = main
 
-[submodule "web-sdk/web-sdk"]
-	path = web-sdk/web-sdk
-	url = https://github.com/StakeEngine/web-sdk.git
+[submodule "packages/web-sdk"]
+	path = packages/web-sdk
+	url = https://github.com/antitoxical/web-sdk.git
+	branch = main

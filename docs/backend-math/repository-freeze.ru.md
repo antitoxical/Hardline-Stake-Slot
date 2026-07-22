@@ -2,16 +2,20 @@
 
 ## Зафиксированные входные данные
 
-- Gitlink Math SDK: `403c9faf28286db56216f10896b762202c0f5a12`
-- Gitlink Web SDK: `1843d60cedb94b390e641b563f32ad64353bec5e`
+- Pin форка Math SDK: `antitoxical/math-sdk` на
+  `42d67b90f82bb33a8b614feba23d364b03502b9c` (база `StakeEngine/math-sdk@403c9fa`)
+- Pin форка Web SDK: `antitoxical/web-sdk` на
+  `7243ddcd8ebc5a4395826306c2e77dbf147d48a2` (база `StakeEngine/web-sdk@1843d60`)
 - Python: 3.12.13
 - Rust/Cargo: 1.96.0
 - Node: 22.16.0
 - pnpm: 10.5.0 (из декларации менеджера пакетов Web SDK)
 
-`.gitmodules` сопоставляет оба gitlink с их вышестоящими репозиториями StakeEngine.
-В CI релиза выполняется рекурсивное извлечение и фиксируются фактические SHA,
-поэтому данный документ носит описательный характер; источниками истины остаются
+`.gitmodules` сопоставляет `packages/math-sdk` и `packages/web-sdk` с форками
+Hardline (`antitoxical/math-sdk`, `antitoxical/web-sdk`). В каждом submodule
+сохранён remote `upstream` на StakeEngine для синхронизации. В CI релиза
+выполняется рекурсивное извлечение и фиксируются фактические SHA, поэтому
+данный документ носит описательный характер; источниками истины остаются
 gitlink и манифест.
 
 ## Реестр изменений общих SDK
@@ -22,8 +26,10 @@ gitlink и манифест.
   соответствующий флаг. Он не несёт выплаты и предназначен для сериализации
   входного значения счётчика Hardline.
 
-Вся остальная логика Hardline остаётся в `games/hardline_scatter`. Перед
-обновлением подмодуля Math SDK перенесите это расширение поверх новой версии
+Вся остальная логика Hardline находится в принадлежащем основному репозиторию
+каталоге `games/hardline-scatter/math`. `scripts/bootstrap-math.sh` подключает этот
+каталог к требуемой SDK-конвенции `games/hardline_scatter` при локальном запуске
+и в CI. Перед обновлением форка перенесите это расширение поверх новой версии
 либо включите его в вышестоящий репозиторий, после чего повторно запустите все
 тесты и валидацию пакета.
 
@@ -56,7 +62,8 @@ gitlink и манифест.
 ```sh
 git clone --recurse-submodules <url>
 cd Hardline-Stake-Slot
-cd math-sdk/math-sdk && make setup && make test
+./scripts/bootstrap-math.sh
+cd packages/math-sdk && make setup && make test
 ```
 
 Команда формирования манифеста релиза намеренно завершается ошибкой, если
