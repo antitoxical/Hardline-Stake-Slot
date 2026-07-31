@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+env/
+.venv/
+
+# Generated Math SDK outputs: release workflow uploads these as immutable artifacts.
+games/**/math/library/
+games/**/math/optimization_files/
+games/**/math/temp_multi_threaded_files/
+
+# JavaScript/Svelte build output
+node_modules/
+games/**/client/node_modules/
+games/**/client/.svelte-kit/
+games/**/client/build/
+games/**/client/dist/
+games/**/client/storybook-static/
+games/**/client/test-results/
+games/**/client/allure-report/
+games/**/client/allure-results/
+games/**/client/.turbo/
+
+# Local configuration and OS files
+.env
+.DS_Store

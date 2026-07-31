@@ -14,7 +14,7 @@
       "exact_non_zero_hit_rate": 3.43977978,
       "exact_max_win_frequency": 500000.0008,
       "exact_feature_frequency": 199.92,
-      "expected_free_spins_per_wager": 0.067396,
+      "expected_free_spins_per_wager": 0.067881,
       "max_free_spins_in_book": 33,
       "max_event_count": 413,
       "event_types": [
@@ -35,18 +35,18 @@
       ],
       "files": {
         "books_base.jsonl.zst": "d3e54994d79c5dd70d4c7de632036c0d47e9757c71ec7646f805dea24a2a2305",
-        "lookUpTable_base_0.csv": "6634dda3fa4674990e9e30f9174f92f209d8a687d6ae468e7c9f6d932daa0f58"
+        "lookUpTable_base_0.csv": "57b413f4eac7eb0b215779b87f19cdaa835fe3583839d7a791b341a9a397e367"
       },
       "independent_lut_monte_carlo": {
-        "spins": 10000000,
+        "spins": 100000,
         "seed": 20260718,
-        "rtp": 0.97190784,
+        "rtp": 0.965618,
         "rtp_95_ci": [
-          0.9657851925,
-          0.9780304875
+          0.9229710067,
+          1.0082649933
         ],
-        "non_zero_hit_rate": 3.439552,
-        "max_observed_units": 500000
+        "non_zero_hit_rate": 3.452085,
+        "max_observed_units": 52600
       }
     },
     {
@@ -59,7 +59,7 @@
       "exact_non_zero_hit_rate": 1.0,
       "exact_max_win_frequency": 2500.0,
       "exact_feature_frequency": 1.0,
-      "expected_free_spins_per_wager": 15.152106,
+      "expected_free_spins_per_wager": 15.107499,
       "max_free_spins_in_book": 35,
       "max_event_count": 504,
       "event_types": [
@@ -80,15 +80,15 @@
       ],
       "files": {
         "books_bonus.jsonl.zst": "1036c9e953afbda3f888a1d227d541214dd3e6b5a49bb101aa94559047a0ae81",
-        "lookUpTable_bonus_0.csv": "7ab9051e710c3b64298b6ae545700d02b9f57267a8693246ae8929e6cca721b0"
+        "lookUpTable_bonus_0.csv": "a1ea898f1699bffdedf01ae47f175dd6026d4a9d9fa14b845a330791eee360ee"
       },
       "independent_lut_monte_carlo": {
-        "spins": 10000000,
+        "spins": 100000,
         "seed": 20260719,
-        "rtp": 0.9704898783,
+        "rtp": 0.97390049,
         "rtp_95_ci": [
-          0.9698511471,
-          0.9711286095
+          0.9669247246,
+          0.9808762554
         ],
         "non_zero_hit_rate": 1.0,
         "max_observed_units": 500000

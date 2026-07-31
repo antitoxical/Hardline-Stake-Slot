@@ -13,18 +13,14 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MATH_ROOT = ROOT / "math-sdk" / "math-sdk"
-DEFAULT_ARTIFACTS = (
-    MATH_ROOT
-    / "games"
-    / "hardline_scatter"
-    / "library"
-    / "publish_files"
-)
+MATH_ROOT = ROOT / "packages" / "math-sdk"
+WEB_ROOT = ROOT / "packages" / "web-sdk"
+GAME_MATH_ROOT = ROOT / "games" / "hardline-scatter" / "math"
+DEFAULT_ARTIFACTS = GAME_MATH_ROOT / "library" / "publish_files"
 SOURCE_INPUTS = (
-    MATH_ROOT / "games" / "hardline_scatter" / "game_config.py",
-    MATH_ROOT / "games" / "hardline_scatter" / "game_optimization.py",
-    MATH_ROOT / "games" / "hardline_scatter" / "run.py",
+    GAME_MATH_ROOT / "game_config.py",
+    GAME_MATH_ROOT / "game_optimization.py",
+    GAME_MATH_ROOT / "run.py",
     MATH_ROOT / "requirements.txt",
     MATH_ROOT / "optimization_program" / "Cargo.lock",
     ROOT / "docs" / "backend-math" / "math-design-specification.md",
@@ -72,8 +68,8 @@ def build_manifest(artifacts: Path, simulation_seed: str) -> dict[str, object]:
         "simulation_seed": simulation_seed,
         "repository": git_state(ROOT),
         "submodules": {
-            "math-sdk": git_state(MATH_ROOT),
-            "web-sdk": git_state(ROOT / "web-sdk" / "web-sdk"),
+            "packages/math-sdk": git_state(MATH_ROOT),
+            "packages/web-sdk": git_state(WEB_ROOT),
         },
         "toolchain": {
             "python": platform.python_version(),

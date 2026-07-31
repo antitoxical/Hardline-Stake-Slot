@@ -4,10 +4,12 @@ Hardline Studios slot built on the Stake Engine Math SDK and Web SDK.
 
 ## Repository layout
 
-- `math-sdk/math-sdk` — pinned Stake Engine Math SDK submodule and the
-  `games/hardline_scatter` math package.
-- `web-sdk/web-sdk` — pinned Stake Engine Web SDK submodule and the
-  `apps/hardline-scatter` presentation client.
+- `games/hardline-scatter/math` — authoritative Python math, reels, and test
+  vectors.
+- `games/hardline-scatter/client` — Hardline Svelte/Pixi client.
+- `packages/math-sdk` — pinned external Math SDK submodule.
+- `packages/web-sdk` — pinned external Web SDK submodule.
+- `packages/shared-contracts` — shared book/RGS contract schemas and types.
 - `docs/backend-math` — game math, Stake RGS contract, PAR, and release
   evidence maintained independently from frontend design.
 
@@ -22,6 +24,7 @@ transcript.
 git clone --recurse-submodules <repository-url>
 cd Hardline-Stake-Slot
 git submodule update --init --recursive
+./scripts/bootstrap-math.sh
 ```
 
 Pinned tool versions are recorded in `.tool-versions`. The Math SDK requires
@@ -30,10 +33,19 @@ Python 3.12; the Web SDK requires Node 22.16 and pnpm 10.5.
 ## Math workflow
 
 ```sh
-cd math-sdk/math-sdk
+./scripts/bootstrap-math.sh
+cd packages/math-sdk
 make setup
 make test
 make run GAME=hardline_scatter
+```
+
+## Web workflow
+
+```sh
+corepack pnpm install --frozen-lockfile
+corepack pnpm run client:dev
+corepack pnpm run client:build
 ```
 
 Release generation must use the frozen profile and preserve the root commit,

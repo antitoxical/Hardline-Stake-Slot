@@ -1,0 +1,4 @@
+packages:
+  - games/hardline-scatter/client
+  - packages/web-sdk/packages/*
+  - packages/shared-contracts

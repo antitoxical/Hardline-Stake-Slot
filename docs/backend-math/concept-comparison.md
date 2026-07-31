@@ -84,7 +84,7 @@ Disadvantages:
 ## Directional prototype result
 
 The deterministic script
-`games/hardline_scatter/concept_prototypes.py` ran 100,000 normalized outcomes
+`games/hardline-scatter/math/concept_prototypes.py` ran 100,000 normalized outcomes
 per concept with seed `20260718`. It compares payout shapes only; it is not a
 reel-accurate or certification simulation.
 
